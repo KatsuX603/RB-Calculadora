@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Blood — Central de Serviços</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+
+    :root {
+      --background: #090b10;
+      --panel: #11151d;
+      --card: #171d27;
+      --border: #273140;
+      --muted: #8995a7;
+      --text: #f8eded;
+      --accent: #f03434;
+      --accent-light: #e69696;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Inter", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 12% -10%, #171840 0, transparent 34%),
+        radial-gradient(ellipse at 100% 0, #171840 0, transparent 30%),
+        var(--background);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 11, 16, 0.94);
+      backdrop-filter: blur(16px);
+    }
+
+    .top-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(168, 85, 247, 0.53);
+      border-radius: 12px;
+      color: var(--accent);
+      background: rgba(168, 85, 247, 0.07);
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.19);
+      font-size: 23px;
+      font-weight: 900;
+    }
+
+    .brand-name {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .brand-subtitle {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2.1px;
+    }
+
+    .header-actions,
+    .summary-actions {
+      display: flex;
+      gap: 9px;
+    }
+
+    .button {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.18s ease;
+    }
+
+    .button:hover {
+      border-color: rgba(168, 85, 247, 0.53);
+      background: rgba(168, 85, 247, 0.07);
+    }
+
+    .button-primary {
+      border-color: var(--accent);
+      color: #170d20;
+      background: var(--accent);
+    }
+
+    .button-primary:hover {
+      background: var(--accent-light);
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 34px 24px 60px;
+    }
+
+    .hero {
+      margin-bottom: 25px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 8px 0;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 0.98;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .tabs {
+      max-width: 100%;
+      margin-bottom: 22px;
+      padding: 6px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #0d1118;
+    }
+
+    .tab {
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 9px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+    }
+
+    .tab.active {
+      color: #170d20;
+      background: var(--accent);
+      box-shadow: 0 4px 18px rgba(168, 85, 247, 0.13);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      align-items: start;
+      gap: 20px;
+    }
+
+    .section-heading {
+      margin: 0 0 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .cards-grid,
+    .fabrication-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .item-card,
+    .fabrication-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #171e28, #11161e);
+    }
+
+    .item-card {
+      min-width: 0;
+      padding: 16px;
+      transition: 0.18s ease;
+    }
+
+    .item-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(168, 85, 247, 0.34);
+    }
+
+    .item-top,
+    .fabrication-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .item-description {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .item-price {
+      color: var(--accent);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .field-label {
+      display: block;
+      margin: 15px 0 7px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    select,
+    .quantity-input,
+    textarea {
+      width: 100%;
+      border: 1px solid #303b4b;
+      border-radius: 9px;
+      outline: none;
+      color: var(--text);
+      background: #0b1017;
+    }
+
+    select,
+    .quantity-input {
+      padding: 10px 11px;
+    }
+
+    select:focus,
+    .quantity-input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.09);
+    }
+
+    .fabrication-card {
+      align-items: center;
+      padding: 13px;
+    }
+
+    .category-panel {
+      scroll-margin-top: 100px;
+    }
+
+    .percentage-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .percentage-fields-single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .percentage-fields .quantity-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .percentage-fields .field-label {
+      margin-top: 0;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+    }
+
+    .quantity-control button {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      font-weight: 800;
+    }
+
+    .quantity-control button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .quantity-input {
+      width: 43px;
+      padding: 6px 3px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .partner-box {
+      margin-bottom: 15px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      border: 1px solid #4c3268;
+      border-radius: 12px;
+      background: #17111f;
+    }
+
+    .partner-box strong {
+      font-size: 12px;
+    }
+
+    .partner-box small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .switch {
+      position: relative;
+      width: 43px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      width: 0;
+      height: 0;
+      opacity: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 30px;
+      background: #394454;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(19px);
+      background: #170d20;
+    }
+
+    .summary {
+      position: sticky;
+      top: 96px;
+      padding: 19px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(160deg, #171e28, #10151d);
+      box-shadow: var(--shadow);
+    }
+
+    .summary-title {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .summary-title h2 {
+      margin: 0;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 23px;
+    }
+
+    .item-count {
+      padding: 5px 8px;
+      border: 1px solid rgba(168, 85, 247, 0.27);
+      border-radius: 20px;
+      color: var(--accent);
+      background: rgba(168, 85, 247, 0.08);
+      font-size: 10px;
+    }
+
+    .items-list {
+      max-height: 310px;
+      padding-right: 3px;
+      display: grid;
+      gap: 8px;
+      overflow: auto;
+    }
+
+    .empty {
+      padding: 25px 10px;
+      border: 1px dashed #344052;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .summary-row {
+      padding: 9px 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #222c39;
+      border-radius: 9px;
+      background: #0d1219;
+      font-size: 11px;
+    }
+
+    .summary-row b {
+      white-space: nowrap;
+    }
+
+    .totals {
+      margin-top: 15px;
+      padding-top: 13px;
+      display: grid;
+      gap: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    .total-line,
+    .grand-total {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .total-line {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .grand-total {
+      align-items: end;
+      margin-top: 4px;
+    }
+
+    .grand-total span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .grand-total strong {
+      color: var(--accent);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 31px;
+    }
+
+    textarea {
+      min-height: 65px;
+      resize: vertical;
+      padding: 10px;
+      font-size: 11px;
+    }
+
+    .summary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 12px;
+    }
+
+    .summary-actions .button-primary {
+      grid-column: 1 / -1;
+      padding: 12px;
+    }
+
+    .note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer {
+      padding: 0 20px 25px;
+      color: #586476;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      z-index: 30;
+      transform: translateX(-50%);
+      padding: 11px 17px;
+      border-radius: 10px;
+      color: #170d20;
+      background: var(--accent);
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .summary {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-inner {
+        padding: 13px 15px;
+      }
+
+      .brand-name {
+        font-size: 23px;
+      }
+
+      .header-actions .button {
+        padding: 9px;
+        font-size: 10px;
+      }
+
+      main {
+        padding: 25px 14px 40px;
+      }
+
+      .cards-grid,
+      .fabrication-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs {
+        width: 100%;
+      }
+
+      .tab {
+        flex: 1;
+        padding: 11px 8px;
+      }
+
+      .hero h1 {
+        font-size: 39px;
+      }
+    }
+
+
+    /* ROYAL BLOOD — visual identity */
+    :root {
+      --background: #f5f2ef;
+      --panel: #fffdfb;
+      --card: #ffffff;
+      --border: #e8deda;
+      --muted: #827572;
+      --text: #302624;
+      --accent: #a52d3b;
+      --accent-light: #c65a65;
+      --shadow: 0 16px 42px rgba(71, 35, 37, .09);
+    }
+    body {
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 86% 5%, rgba(165,45,59,.075), transparent 28%),
+        radial-gradient(ellipse at 0% 28%, rgba(165,45,59,.045), transparent 30%),
+        #f5f2ef;
+    }
+    .topbar { background: rgba(255,253,251,.91); border-bottom-color: #eadfdb; box-shadow: 0 4px 18px rgba(64,36,34,.035); }
+    .top-inner { max-width: 1320px; }
+    .brand { gap: 12px; }
+    .brand-mark { width: 46px; height: 46px; border: 1px solid #d8a6a9; border-radius: 14px; color: #fff; background: linear-gradient(145deg,#b63b49,#812331); box-shadow: 0 5px 16px rgba(142,37,52,.16); }
+    .brand-mark svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .brand-name { color: #342624; font-size: 25px; letter-spacing: 2.5px; }
+    .brand-name span { color: var(--accent); }
+    .brand-subtitle { color: #998985; font-size: 9px; letter-spacing: 1.7px; }
+    .button { color: #5b4946; border-color: #e7d9d5; background: #fff; }
+    .button:hover { border-color: #c77b82; color: #8e2634; background: #fff8f7; }
+    .button-primary { color: #fff; border-color: #a52d3b; background: #a52d3b; }
+    .button-primary:hover { color: #fff; background: #8f2633; }
+    main { max-width: 1320px; padding-top: 30px; }
+    .hero { min-height: 285px; margin-bottom: 27px; padding: 28px 34px 24px; position: relative; display: flex; align-items: center; justify-content: space-between; overflow: hidden; border: 1px solid #eadbd7; border-radius: 22px; background: linear-gradient(110deg,#fffdfb 0%,#fffaf8 58%,#f4e7e4 100%); box-shadow: 0 12px 32px rgba(71,35,37,.055); }
+    .hero::before { content: ""; position: absolute; width: 330px; height: 330px; right: 16%; top: -100px; border: 1px solid rgba(165,45,59,.075); border-radius: 50%; box-shadow: 0 0 0 22px rgba(165,45,59,.018),0 0 0 48px rgba(165,45,59,.015); pointer-events: none; }
+    .hero-copy { position: relative; z-index: 2; max-width: 650px; padding: 8px 0; }
+    .eyebrow { display:flex; align-items:center; gap:9px; color:#9d3440; font-size:10px; letter-spacing:2.2px; }
+    .eyebrow span { width:23px; height:2px; background:#a52d3b; }
+    .hero h1 { margin: 13px 0 10px; color:#332725; font-size:clamp(34px,4.2vw,52px); line-height:1.02; letter-spacing:.4px; }
+    .hero h1 span { color:#a52d3b; }
+    .hero p { max-width:540px; margin-top:13px; color:#827572; font-size:13px; line-height:1.75; }
+    .hero-signature { display:flex; align-items:center; gap:10px; margin-top:23px; color:#a18e89; font-size:9px; font-weight:800; letter-spacing:2px; }
+    .signature-line { width:30px; height:1px; background:#b64a55; }
+    .signature-dot { color:#a52d3b; font-size:8px; }
+    .hero-art { position:absolute; right:38px; bottom:0; width:245px; height:100%; display:flex; align-items:flex-end; justify-content:center; z-index:1; }
+    .hero-art img { position:relative; z-index:1; height:94%; max-width:100%; object-fit:contain; object-position:bottom; filter: drop-shadow(0 8px 10px rgba(54,27,28,.16)); }
+    .art-halo { position:absolute; bottom:22px; width:190px; height:190px; border-radius:50%; background:linear-gradient(145deg,rgba(181,57,69,.11),rgba(181,57,69,.025)); border:1px solid rgba(165,45,59,.11); }
+    .art-caption { position:absolute; z-index:2; right:0; bottom:17px; display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid rgba(225,205,200,.9); border-radius:9px; background:rgba(255,253,251,.92); box-shadow:0 5px 15px rgba(71,35,37,.08); }
+    .art-caption>span { display:grid; place-items:center; width:28px; height:28px; border-radius:7px; color:#fff; background:#a52d3b; font-family:"Barlow Condensed",sans-serif; font-weight:800; }
+    .art-caption b,.art-caption small { display:block; }
+    .art-caption b { color:#4b3735; font-size:8px; letter-spacing:1px; }
+    .art-caption small { margin-top:3px; color:#a28f8b; font-size:7px; letter-spacing:1.2px; }
+    .tabs { border-color:#e8deda; background:#fffaf8; box-shadow:0 4px 14px rgba(71,35,37,.035); }
+    .tab { color:#907f7b; }
+    .tab:hover { color:#8f2633; background:#f9eeec; }
+    .tab.active { color:#fff; background:#a52d3b; box-shadow:0 4px 12px rgba(165,45,59,.17); }
+    .partner-box { border-color:#ead1d1; background:#fff8f7; }
+    .partner-box strong { color:#493432; }
+    .partner-box small { color:#8c7975; }
+    .slider { background:#d9cbc7; }
+    .switch input:checked + .slider { background:#a52d3b; }
+    .switch input:checked + .slider::before { background:#fff; }
+    .section-heading h2,.summary-title h2 { color:#382927; }
+    .section-heading span { color:#94827e; }
+    .item-card,.fabrication-card { border-color:#eadfdb; background:linear-gradient(145deg,#fff,#fcf8f6); box-shadow:0 4px 13px rgba(71,35,37,.035); }
+    .item-card:hover { border-color:#d6a4a7; box-shadow:0 8px 20px rgba(71,35,37,.07); }
+    .item-name { color:#44312f; }
+    .item-description,.note { color:#93817d; }
+    .item-price { color:#a52d3b; }
+    select,.quantity-input,textarea { color:#433330; border-color:#e4d7d2; background:#fff; }
+    select:focus,.quantity-input:focus,textarea:focus { border-color:#b65a63; box-shadow:0 0 0 3px rgba(165,45,59,.09); }
+    .quantity-control button { color:#765e5a; border-color:#e5d9d5; background:#fff; }
+    .quantity-control button:hover { border-color:#b65a63; color:#a52d3b; background:#fff8f7; }
+    .summary { border-color:#e7d9d5; background:linear-gradient(160deg,#fffdfb,#fdf7f5); box-shadow:var(--shadow); }
+    .item-count { color:#a52d3b; border-color:#edd4d4; background:#fff2f1; }
+    .empty { color:#9a8984; border-color:#e4d6d1; }
+    .summary-row { color:#5b4743; border-color:#eee2de; background:#fff; }
+    .totals { border-top-color:#eadfdb; }
+    .total-line { color:#8e7c77; }
+    .grand-total span { color:#8e7c77; }
+    .grand-total strong { color:#a52d3b; }
+    .footer { color:#a18e89; letter-spacing:1.8px; }
+    .toast { color:#fff; background:#a52d3b; }
+    @media (max-width: 760px) {
+      .hero { min-height:250px; padding:25px 23px; }
+      .hero-copy { max-width:72%; }
+      .hero-art { right:3px; width:185px; opacity:.82; }
+      .art-caption { display:none; }
+      .hero h1 { font-size:clamp(29px,6vw,42px); }
+      .hero p { max-width:390px; font-size:12px; }
+    }
+    @media (max-width: 520px) {
+      .hero { min-height:270px; padding:23px 18px; }
+      .hero-copy { max-width:100%; padding-right:55px; }
+      .hero-art { right:-35px; width:155px; opacity:.34; }
+      .hero::before { right:-90px; }
+      .hero-signature { font-size:8px; letter-spacing:1.3px; }
+      .brand-name { font-size:21px; }
+      .brand-subtitle { font-size:8px; letter-spacing:1px; }
+      .header-actions { gap:5px; }
+      .header-actions .button { padding:8px 9px; }
+    }
+
+
+    /* ROYAL BLOOD — DARK THEME */
+    :root {
+      --background: #0b0c10;
+      --panel: #12141a;
+      --card: #181b22;
+      --border: #30313a;
+      --muted: #a3a1a8;
+      --text: #f4f1f2;
+      --accent: #bd3445;
+      --accent-light: #d65a68;
+      --shadow: 0 18px 48px rgba(0,0,0,.38);
+    }
+    body {
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 88% 0%, rgba(151,35,53,.13), transparent 32%),
+        radial-gradient(ellipse at 0% 35%, rgba(151,35,53,.07), transparent 28%),
+        var(--background);
+    }
+    .topbar { background: rgba(11,12,16,.94); border-bottom-color:#292a32; box-shadow:0 5px 22px rgba(0,0,0,.22); }
+    .brand-mark { border-color:rgba(189,52,69,.55); background:linear-gradient(145deg,#a92d40,#641b29); box-shadow:0 5px 20px rgba(189,52,69,.15); }
+    .brand-name { color:#f5eff0; }
+    .brand-name span { color:#d34b5b; }
+    .brand-subtitle { color:#96919a; }
+    .button { color:#e9e4e6; border-color:#34343e; background:#171920; }
+    .button:hover { border-color:#a83a4a; color:#fff; background:#21171c; }
+    .button-primary { color:#fff; border-color:#a92d40; background:#a92d40; }
+    .button-primary:hover { color:#fff; background:#8f2637; }
+    .hero { min-height:250px; margin-bottom:27px; padding:34px 38px; position:relative; display:flex; align-items:center; overflow:hidden; border:1px solid #383039; border-radius:20px; background:linear-gradient(112deg,#17171d 0%,#171319 62%,#24151b 100%); box-shadow:0 14px 38px rgba(0,0,0,.24); }
+    .hero::before { content:""; position:absolute; width:340px; height:340px; right:-65px; top:-180px; border:1px solid rgba(189,52,69,.22); border-radius:50%; box-shadow:0 0 0 24px rgba(189,52,69,.035),0 0 0 52px rgba(189,52,69,.025); pointer-events:none; }
+    .hero::after { content:"♢"; position:absolute; right:8%; bottom:-88px; color:rgba(189,52,69,.075); font-size:330px; line-height:1; pointer-events:none; }
+    .hero-copy { position:relative; z-index:2; max-width:760px; padding:8px 0; }
+    .eyebrow { display:flex; align-items:center; gap:9px; color:#d36a76; font-size:10px; letter-spacing:2.2px; }
+    .eyebrow span { width:23px; height:2px; background:#bd3445; }
+    .hero h1 { margin:13px 0 10px; color:#f4eff0; font-size:clamp(34px,4.2vw,52px); line-height:1.02; letter-spacing:.4px; }
+    .hero h1 span { color:#d34b5b; }
+    .hero p { max-width:570px; margin-top:13px; color:#aaa2a7; font-size:13px; line-height:1.75; }
+    .hero-signature { display:flex; align-items:center; gap:10px; margin-top:23px; color:#93858b; font-size:9px; font-weight:800; letter-spacing:2px; }
+    .signature-line { width:30px; height:1px; background:#bd3445; }
+    .signature-dot { color:#d34b5b; font-size:8px; }
+    .tabs { border-color:#30313a; background:#12141a; box-shadow:0 4px 14px rgba(0,0,0,.16); }
+    .tab { color:#a5a0a8; }
+    .tab:hover { color:#f1dfe2; background:#24171d; }
+    .tab.active { color:#fff; background:#a92d40; box-shadow:0 4px 13px rgba(169,45,64,.2); }
+    .partner-box { border-color:#56303a; background:#1d151a; }
+    .partner-box strong { color:#f0e8ea; }
+    .partner-box small { color:#aaa0a5; }
+    .slider { background:#45434c; }
+    .switch input:checked + .slider { background:#a92d40; }
+    .switch input:checked + .slider::before { background:#fff; }
+    .section-heading h2,.summary-title h2 { color:#f2edef; }
+    .section-heading span { color:#a39ca4; }
+    .item-card,.fabrication-card { border-color:#30313a; background:linear-gradient(145deg,#1b1e26,#15171e); box-shadow:0 4px 13px rgba(0,0,0,.14); }
+    .item-card:hover { border-color:#81404b; box-shadow:0 8px 20px rgba(0,0,0,.24); }
+    .item-name { color:#f0eaec; }
+    .item-description,.note { color:#a39ca4; }
+    .item-price { color:#e05a69; }
+    select,.quantity-input,textarea { color:#f1ecee; border-color:#3a3944; background:#101218; }
+    select:focus,.quantity-input:focus,textarea:focus { border-color:#bd5260; box-shadow:0 0 0 3px rgba(189,52,69,.13); }
+    select option { color:#f1ecee; background:#101218; }
+    .quantity-control button { color:#eee7e9; border-color:#393943; background:#20222a; }
+    .quantity-control button:hover { border-color:#bd5260; color:#f07885; background:#281a20; }
+    .summary { border-color:#34313a; background:linear-gradient(160deg,#1b1d25,#13151b); box-shadow:var(--shadow); }
+    .item-count { color:#f07885; border-color:#63313c; background:#291820; }
+    .empty { color:#a39ca4; border-color:#41404a; }
+    .summary-row { color:#eee7e9; border-color:#30313a; background:#111319; }
+    .totals { border-top-color:#38343d; }
+    .total-line { color:#aaa2a8; }
+    .grand-total span { color:#aaa2a8; }
+    .grand-total strong { color:#ed6674; }
+    .footer { color:#82777f; letter-spacing:1.8px; }
+    .toast { color:#fff; background:#a92d40; }
+    @media (max-width:760px) {
+      .hero { min-height:230px; padding:28px 25px; }
+      .hero-copy { max-width:100%; }
+      .hero h1 { font-size:clamp(29px,6vw,42px); }
+      .hero p { max-width:520px; font-size:12px; }
+    }
+    @media (max-width:520px) {
+      .hero { min-height:250px; padding:25px 19px; }
+      .hero-copy { max-width:100%; padding-right:0; }
+      .hero::before { right:-190px; }
+      .hero-signature { font-size:8px; letter-spacing:1.3px; }
+      .brand-name { font-size:21px; }
+      .brand-subtitle { font-size:8px; letter-spacing:1px; }
+      .header-actions { gap:5px; }
+      .header-actions .button { padding:8px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-label="Emblema Royal Blood">
+          <svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M12 13 5 4l18 7 9-5 9 5 18-7-7 15 4 11-10-4-5 9-9 4-9-4-5-9-10 4 4-11Z"/><path d="M22 23c4-5 16-5 20 0l-4 7 8 7-14 14-14-14 8-7Z"/><path d="m25 29 7 4 7-4M28 41l4 4 4-4"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">ROYAL <span>BLOOD</span></div>
+          <div class="brand-subtitle">HONRA • LEALDADE • RESPEITO</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="button" id="resetButton" type="button">Limpar seleção</button>
+        <button class="button" id="copyButton" type="button">Copiar resumo</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Organização • Roleplay</div>
+        <h1>O SANGUE NOS UNE.<br><span>A HONRA NOS DEFINE.</span></h1>
+        <p>Central de serviços Royal Blood. Monte seu orçamento, selecione os itens e acompanhe os valores em tempo real, com clareza e praticidade.</p>
+        <div class="hero-signature"><span class="signature-line"></span> ROYAL BLOOD <span class="signature-dot">◆</span> EST. ROLEPLAY</div>
+      </div>
+</section>
+
+    <nav class="tabs" aria-label="Categorias">
+      <a class="tab active" href="#categoria-armas" data-category="armas">ARMAS</a>
+      <a class="tab" href="#categoria-municao" data-category="municao">MUNIÇÃO</a>
+      <a class="tab" href="#categoria-drogas" data-category="drogas">DROGAS</a>
+      <a class="tab" href="#categoria-outros" data-category="outros">OUTROS</a>
+      <a class="tab" href="#categoria-desmanche" data-category="desmanche">DESMANCHE</a>
+      <a class="tab" href="#categoria-lavagem" data-category="lavagem">LAVAGEM</a>
+    </nav>
+
+    <div class="layout">
+      <section class="content">
+        <div class="partner-box">
+          <div>
+            <strong>Cliente com parceria</strong>
+            <small>Ative para aplicar os valores especiais cadastrados. Nas categorias sem preço de parceria definido, o preço normal é mantido.</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="partnerToggle" aria-label="Aplicar parceria em todas as categorias">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div id="catalogPanel" class="category-panel"></div>
+      </section>
+
+      <aside class="summary">
+        <div class="summary-title">
+          <h2>RESUMO DO PEDIDO</h2>
+          <span class="item-count" id="itemCount">0 ITENS</span>
+        </div>
+
+        <div class="items-list" id="itemsList">
+          <div class="empty">Nenhum item selecionado ainda.</div>
+        </div>
+
+        <div class="totals">
+          <div class="total-line">
+            <span>Subtotal</span>
+            <strong id="subtotal">R$ 0,00</strong>
+          </div>
+          <div class="total-line" id="partnerLine">
+            <span>Parceria</span>
+            <strong id="partnerStatus">Sem parceria</strong>
+          </div>
+          <div class="grand-total">
+            <span>Total geral</span>
+            <strong id="grandTotal">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <label class="field-label" for="notes">Observações do orçamento</label>
+        <textarea id="notes" placeholder="Ex.: modelo do veículo, detalhes do serviço..."></textarea>
+
+        <div class="summary-actions">
+          <button class="button button-primary" id="invoiceButton" type="button">Copiar orçamento detalhado</button>
+          <button class="button" id="clearTabButton" type="button">Limpar aba</button>
+          <button class="button" id="copyTotalButton" type="button">Copiar total</button>
+        </div>
+
+        <div class="note">Confira os itens e as quantidades antes de enviar o orçamento ao cliente.</div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">ROYAL BLOOD • CENTRAL DE SERVIÇOS</footer>
+
+  <script>
+    const formatMoney = (value) => "R$ " + Number(value).toLocaleString("pt-BR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    const categoryNames = {
+      armas: "ARMAS",
+      municao: "MUNIÇÃO",
+      drogas: "DROGAS",
+      outros: "OUTROS",
+      desmanche: "DESMANCHE",
+      lavagem: "LAVAGEM"
+    };
+
+    const catalogs = {
+      armas: [
+        { name: "Fajuta", regular: 25000, partner: 20000 },
+        { name: "Five Seven", regular: 65000, partner: 55000 },
+        { name: "Micro-SMG", regular: 115000, partner: 105000 },
+        { name: "Glock Rajada", regular: 115000, partner: 105000 },
+        { name: "Evo", regular: 115000, partner: 105000 },
+        { name: "PDW", regular: 115000, partner: 105000 },
+        { name: "M-TAR", regular: 115000, partner: 105000 },
+        { name: "QBZ", regular: 165000, partner: 155000 },
+        { name: "AK-47", regular: 165000, partner: 155000 },
+        { name: "AK-47 MK2", regular: 165000, partner: 155000 },
+        { name: "M444", regular: 165000, partner: 155000 },
+        { name: "M4A1", regular: 165000, partner: 155000 },
+        { name: "G36C MK1", regular: 165000, partner: 155000 },
+        { name: "FN FAL", regular: 165000, partner: 155000 },
+        { name: "SIG SAUER MK2", regular: 165000, partner: 155000 }
+      ],
+      municao: [
+        { name: "Pistola pct. 100 un.", regular: 10000, partner: 8500 },
+        { name: "SMG pct. 100 un.", regular: 15000, partner: 13000 },
+        { name: "Fuzil pct. 100 un.", regular: 25000, partner: 22000 }
+      ],
+      drogas: [
+        { name: "Drogas", regular: 400, partner: 340 }
+      ],
+      outros: [
+        { name: "C4", regular: 2000, partner: 1500 },
+        { name: "Pé de cabra", regular: 2000, partner: 1500 },
+        { name: "Lockpick", regular: 2000, partner: 1500 },
+        { name: "Colete", regular: 5000, partner: 4000 },
+        { name: "Cartão comum", regular: 2000, partner: 1500 },
+        { name: "Cartão prateado", regular: 5000, partner: 4000 },
+        { name: "Cartão Gold", regular: 9000, partner: 7500 },
+        { name: "Cartão Black", regular: 25000, partner: 22000 },
+        { name: "Corda", regular: 1000, partner: 800 },
+        { name: "Alicate", regular: 5000, partner: 4200 },
+        { name: "Sabor energético", regular: 600, partner: 500 },
+        { name: "Sabonete", regular: 600, partner: 500 },
+        { name: "Antena extensora", regular: 4000, partner: 3000 },
+        { name: "Mochila de lona", regular: 10000, partner: 9000 },
+        { name: "Mochila reforçada", regular: 15000, partner: 13000 },
+        { name: "Mochila tática", regular: 20000, partner: 17000 },
+        { name: "Lockpick casa", regular: 2000, partner: 1500 },
+        { name: "Flipper", regular: 5000, partner: 4000 }
+      ],
+      desmanche: [
+        { name: "Bancada NV1", regular: 13000, partner: 15000 },
+        { name: "Bancada NV2", regular: 24000, partner: 28000 },
+      ],
+      lavagem: {
+        percentage: true,
+        name: "Lavagem",
+        regularRate: 25,
+        partnerRate: 20
+      }
+    };
+
+    const catalogSelection = {};
+    const percentageSelection = {};
+
+    const categoryFromHash = location.hash.match(
+      /^#categoria-(armas|municao|drogas|outros|desmanche|lavagem)$/
+    );
+    let activeCategory = categoryFromHash ? categoryFromHash[1] : "armas";
+    let partnerEnabled = false;
+
+    const element = (id) => document.getElementById(id);
+
+    function renderCatalog() {
+      const catalog = catalogs[activeCategory];
+      const panel = element("catalogPanel");
+
+      if (catalog.percentage) {
+        const values = percentageSelection[activeCategory] || { amount: "" };
+        const activeRate = partnerEnabled ? catalog.partnerRate : catalog.regularRate;
+        panel.innerHTML = `
+          <div class="section-heading">
+            <h2 data-category-heading>${categoryNames[activeCategory]}</h2>
+            <span>Cobrança percentual</span>
+          </div>
+          <article class="item-card">
+            <div class="item-top">
+              <div>
+                <div class="item-name">${catalog.name}</div>
+                <div class="item-description">Valor limpo: ${catalog.regularRate}% · Parceria: ${catalog.partnerRate}%</div>
+              </div>
+              <div class="item-price">${activeRate}%</div>
+            </div>
+            <div class="percentage-fields percentage-fields-single">
+              <label>
+                <span class="field-label">Valor-base (R$)</span>
+                <input class="quantity-input" type="number" min="0" step="1"
+                  value="${values.amount}" data-percentage-amount aria-label="Valor-base do serviço">
+              </label>
+            </div>
+            <p class="note">A parceria ativa aplica a taxa de ${catalog.partnerRate}%; sem parceria, aplica ${catalog.regularRate}%.</p>
+          </article>
+        `;
+        panel.querySelector("[data-category-heading]").id = `categoria-${activeCategory}`;
+        return;
+      }
+
+      panel.innerHTML = `
+        <div class="section-heading">
+          <h2 data-category-heading>${categoryNames[activeCategory]}</h2>
+          <span>Itens e valores da tabela</span>
+        </div>
+        <div class="fabrication-grid">
+          ${catalog.map((item, index) => `
+            <article class="fabrication-card">
+              <div>
+                <div class="item-name">${item.name}</div>
+                <div class="item-description">${item.noPrice
+                  ? "NÃO PAGA · Parceria —"
+                  : `${formatMoney(partnerEnabled ? item.partner : item.regular)} / un.`}</div>
+              </div>
+              ${item.noPrice ? "" : `
+                <div class="quantity-control">
+                  <button type="button" data-catalog-step="-1" data-index="${index}"
+                    aria-label="Diminuir ${item.name}">-</button>
+                  <input class="quantity-input" type="number" min="0" step="1"
+                    value="${(catalogSelection[activeCategory] || {})[index] || 0}"
+                    data-catalog-quantity="${index}" aria-label="Quantidade de ${item.name}">
+                  <button type="button" data-catalog-step="1" data-index="${index}"
+                    aria-label="Aumentar ${item.name}">+</button>
+                </div>
+              `}
+            </article>
+          `).join("")}
+        </div>
+        <p class="note">${catalog.length
+          ? "Preços conforme a tabela enviada."
+          : "A tabela enviada não contém itens ou preços para esta categoria."}</p>
+      `;
+      panel.querySelector("[data-category-heading]").id = `categoria-${activeCategory}`;
+    }
+
+    function getSelectedRows() {
+      return Object.entries(catalogs).flatMap(([category, catalog]) => {
+        if (catalog.percentage) {
+          const amount = Math.max(
+            0,
+            Number((percentageSelection[category] || {}).amount) || 0
+          );
+          const rate = partnerEnabled ? catalog.partnerRate : catalog.regularRate;
+          const total = amount * rate / 100;
+          return total > 0
+            ? [{
+                name: `${catalog.name} (${rate}% de ${formatMoney(amount)})`,
+                quantity: 1,
+                unitPrice: total,
+                total
+              }]
+            : [];
+        }
+
+        return catalog.flatMap((item, index) => {
+          if (item.noPrice) return [];
+
+          const quantity = Math.max(0, Math.floor(
+            Number((catalogSelection[category] || {})[index] || 0)
+          ));
+          if (quantity === 0) return [];
+
+          const unitPrice = partnerEnabled ? item.partner : item.regular;
+          return [{
+            name: item.name,
+            quantity,
+            unitPrice,
+            total: quantity * unitPrice
+          }];
+        });
+      });
+    }
+
+    function updateSummary() {
+      const rows = getSelectedRows();
+      const subtotal = rows.reduce((sum, row) => sum + row.total, 0);
+      const itemQuantity = rows.reduce((sum, row) => sum + row.quantity, 0);
+
+      element("itemsList").innerHTML = rows.length
+        ? rows.map((row) => `
+            <div class="summary-row">
+              <span>${row.quantity}x ${row.name}</span>
+              <b>${formatMoney(row.total)}</b>
+            </div>
+          `).join("")
+        : '<div class="empty">Nenhum item selecionado ainda.</div>';
+
+      element("itemCount").textContent =
+        `${itemQuantity} ${itemQuantity === 1 ? "ITEM" : "ITENS"}`;
+      element("subtotal").textContent = formatMoney(subtotal);
+      element("grandTotal").textContent = formatMoney(subtotal);
+      element("partnerStatus").textContent = partnerEnabled ? "Ativa" : "Sem parceria";
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.category === category);
+      });
+
+      element("catalogPanel").classList.toggle("hidden", !catalogs[category]);
+      if (catalogs[category]) renderCatalog();
+      updateSummary();
+    }
+
+    function clearCurrentCategory() {
+      delete catalogSelection[activeCategory];
+      delete percentageSelection[activeCategory];
+      renderCatalog();
+      updateSummary();
+    }
+
+    function createInvoiceText() {
+      const rows = getSelectedRows();
+      const total = rows.reduce((sum, row) => sum + row.total, 0);
+
+      const lines = [
+        "Blacklist - ORÇAMENTO",
+        "Categorias: Todas"
+      ];
+
+      lines.push(`Parceria: ${partnerEnabled ? "Sim" : "Não"}`);
+
+      lines.push("");
+
+      if (rows.length) {
+        rows.forEach((row) => {
+          const unitText = row.quantity > 1
+            ? ` - ${formatMoney(row.unitPrice)} cada`
+            : "";
+
+          lines.push(`• ${row.quantity}x ${row.name}${unitText} = ${formatMoney(row.total)}`);
+        });
+      } else {
+        lines.push("Nenhum item selecionado.");
+      }
+
+      lines.push("", `TOTAL: ${formatMoney(total)}`);
+
+      const notes = element("notes").value.trim();
+      if (notes) {
+        lines.push("", "OBSERVACOES:", notes);
+      }
+
+      return lines.join("\n");
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Copiado para a área de transferência");
+      } catch (error) {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = text;
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        document.execCommand("copy");
+        temporaryInput.remove();
+        showToast("Copiado");
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+
+      setTimeout(() => toast.remove(), 1800);
+    }
+
+    document.querySelectorAll("[data-category]").forEach((tab) => {
+      tab.addEventListener("click", () => setCategory(tab.dataset.category));
+    });
+
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-catalog-step]");
+      if (!button) return;
+
+      const category = activeCategory;
+      const index = Number(button.dataset.index);
+      const change = Number(button.dataset.catalogStep);
+      catalogSelection[category] = catalogSelection[category] || {};
+      const current = Number(catalogSelection[category][index] || 0);
+      catalogSelection[category][index] = Math.max(0, current + change);
+      renderCatalog();
+      updateSummary();
+    });
+
+    document.addEventListener("change", (event) => {
+      if (event.target.matches("[data-catalog-quantity]")) {
+        const index = Number(event.target.dataset.catalogQuantity);
+        catalogSelection[activeCategory] = catalogSelection[activeCategory] || {};
+        catalogSelection[activeCategory][index] = Math.max(
+          0,
+          Math.floor(Number(event.target.value) || 0)
+        );
+        renderCatalog();
+        updateSummary();
+      }
+
+    });
+
+    document.addEventListener("input", (event) => {
+      if (!event.target.matches("[data-percentage-amount]")) return;
+
+      const values = percentageSelection[activeCategory] || { amount: "" };
+      values.amount = event.target.value;
+      percentageSelection[activeCategory] = values;
+      updateSummary();
+    });
+
+    window.addEventListener("hashchange", () => {
+      const categoryMatch = location.hash.match(
+        /^#categoria-(armas|municao|drogas|outros|desmanche|lavagem)$/
+      );
+      if (categoryMatch) {
+        setCategory(categoryMatch[1]);
+      }
+    });
+
+    element("partnerToggle").addEventListener("change", (event) => {
+      partnerEnabled = event.target.checked;
+      renderCatalog();
+      updateSummary();
+    });
+
+    element("resetButton").addEventListener("click", () => {
+      clearCurrentCategory();
+      element("notes").value = "";
+    });
+
+    element("clearTabButton").addEventListener("click", clearCurrentCategory);
+    element("copyButton").addEventListener("click", () => copyText(createInvoiceText()));
+    element("invoiceButton").addEventListener("click", () => copyText(createInvoiceText()));
+    element("copyTotalButton").addEventListener("click", () => {
+      copyText(element("grandTotal").textContent);
+    });
+
+    setCategory(activeCategory);
+  </script>
+</body>
+</html>
